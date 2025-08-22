@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class in JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fce4ec;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: palevioletred;
+        }
+
+        .box {
+            background-color: bisque;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px black;
+            margin-top: 20px;
+        }
+
+        p {
+            font-size: 19px;
+            color: brown;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>JavaScript Class Example</h1>
+    <div class="box">
+        <p id="staticMethod"></p>
+        <p id="greeting"></p>
+        <p id="specialSkill"></p>
+    </div>
+
+    <script>
+        // Parent Class
+        class Person {
+            constructor(name) {
+                this.name = name;
+            }
+
+            // Normal method
+            sayHi() {
+                return "Hi! My name is " + this.name;
+            }
+
+            // Static method
+            static info() {
+                return "We are learning JavaScript Classes!";
+            }
+        }
+
+        // Child Class inheriting from Person
+        class Superhero extends Person {
+            constructor(name, power) {
+                super(name); // Call parent constructor
+                this.power = power;
+            }
+
+            showPower() {
+                return this.name + "'s special power is: " + this.power;
+            }
+        }
+
+        // Create objects
+        let hero = new Superhero("Alex", "Flying");
+
+        // Display results
+        document.getElementById("staticMethod").innerHTML = Person.info();
+        document.getElementById("greeting").innerHTML = hero.sayHi();
+        document.getElementById("specialSkill").innerHTML = hero.showPower();
+    </script>
+</body>
+
+</html>
